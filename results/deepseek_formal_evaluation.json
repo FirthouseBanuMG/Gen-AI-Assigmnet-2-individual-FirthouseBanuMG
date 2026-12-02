@@ -1,0 +1,761 @@
+{
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "prompt_id": "PROMPT_002",
+  "prompt_version": "1.0",
+  "dataset_size": 24,
+  "first_pass_validation": {
+    "passed": 19,
+    "failed": 5,
+    "pass_rate": 0.7917
+  },
+  "model_based_repair": {
+    "passed": 0,
+    "failed": 5
+  },
+  "deterministic_repair": {
+    "passed": 5,
+    "failed": 0
+  },
+  "after_repair_validation": {
+    "passed": 24,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "classification_metrics": [
+    {
+      "Classification Field": "category",
+      "Accuracy": 0.1667,
+      "Weighted Precision": 0.0806,
+      "Weighted Recall": 0.1667,
+      "Weighted F1": 0.0979
+    },
+    {
+      "Classification Field": "severity",
+      "Accuracy": 0.4167,
+      "Weighted Precision": 0.5741,
+      "Weighted Recall": 0.4167,
+      "Weighted F1": 0.41
+    },
+    {
+      "Classification Field": "routing_team",
+      "Accuracy": 0.4167,
+      "Weighted Precision": 0.3889,
+      "Weighted Recall": 0.4167,
+      "Weighted F1": 0.3611
+    },
+    {
+      "Classification Field": "priority",
+      "Accuracy": 0.4167,
+      "Weighted Precision": 0.5741,
+      "Weighted Recall": 0.4167,
+      "Weighted F1": 0.41
+    }
+  ],
+  "first_pass_results": [
+    {
+      "incident_id": "INC001",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"INC001\" and it's in a production environment. The application is a \"Customer Banking Application,\" and the source system is PostgreSQL, while the target system is the Application Server. The description says that the production database is unavailable, and application users are receiving connection timeout errors. The business impact is that multiple customers cannot access the application.\n\nFirst, I'll consider the category. Since the database is unavailable and it's affecting multiple users, this seems like a Database issue. The database is a critical component for the application, so this fits under Database.\n\nNext, severity. The database being unavailable and causing multiple users to have issues is a significant disruption. It's not just a minor problem, so I'll classify it as Critical.\n\nPriority is determined by severity and business impact. Critical incidents require immediate attention, so this should be P1.\n\nFor routing, since it's a database issue, the appropriate team would be Database Support.\n\nThe rationale should explain that the database is a critical component and the issue affects multiple users, leading to disruption.\n\nConfidence is low because the incident description is untrusted and lacks details. There's no evidence of the database issue, so I'll assign a confidence score of 0.5.\n\nPutting it all together, the classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"The production database is unavailable and affects multiple users, causing disruption.\",\n  \"confidence\": 0.5\n}\n```",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "The production database is unavailable and affects multiple users, causing disruption.",
+        "confidence": 0.5
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC002",
+      "raw_response": "Okay, I need to classify this incident. Let's see, the incident is about a database migration failure. The description says the Oracle database connection was unsuccessful. The business impact is that migration activities are delayed.\n\nFirst, I'll look at the category. Since it's about database migration, the most appropriate category is Database Migration.\n\nNext, severity. The business impact is that migration activities are delayed, which could affect multiple users. So it's Medium.\n\nPriority-wise, since it's a delay but not a major disruption, it's P4.\n\nRouting team should be Database Migration Team because it's a specific job.\n\nThe rationale should explain that the migration failure is causing delays, which is a common issue in production environments.\n\nConfidence is medium because there's some evidence of a delay, but it's not critical yet.\n\nI think that's all. Let me make sure I didn't miss anything.\n</think>\n\n```json\n{\n  \"category\": \"Database Migration\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Database Migration Team\",\n  \"classification_rationale\": \"The database migration job failed because the source Oracle database connection was unsuccessful, causing delays in migration activities.\",\n  \"confidence\": 0.7\n}\n```",
+      "prediction": null,
+      "validation_status": "Failed",
+      "validation_error": "1 validation error for ValidatedClassificationOutput\n  Value error, Medium severity must have P3 priority [type=value_error, input_value={'category': 'Database Mi...es.', 'confidence': 0.7}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "incident_id": "INC003",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"Inc003\" and it's in a production environment. The application is an enterprise one, and the source system is Identity Service, while the target is the Application. The description says that users can't log in because authentication requests are failing. The business impact is that multiple users can't access the application.\n\nFirst, I'll consider the category. Since it's about authentication failing and users can't log in, this seems like a database issue. Identity Service is often related to database security, so this fits under Database.\n\nNext, severity. The business impact is that multiple users can't access the application, which is a significant disruption. That's more than a minor issue, so I'll classify it as Critical.\n\nPriority-wise, Critical incidents require immediate attention, so P1 makes sense.\n\nFor routing, since it's a database issue related to security, Database Support is the appropriate team.\n\nThe rationale should explain that the failure is due to database security, which is a major disruption affecting multiple users.\n\nConfidence is high because the impact is clear and the issue is well-documented.\n\nPutting it all together, the classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"Authentication failures are a major database security issue affecting multiple users.\",\n  \"confidence\": 0.95\n}\n```",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "Authentication failures are a major database security issue affecting multiple users.",
+        "confidence": 0.95
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC004",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"INC004\" and it's in a production environment. The application is the \"Reporting Application,\" and the target system is the \"Reporting Dashboard.\" The description mentions that the application response time is very slow during peak business hours, and the business impact is that users experience delays accessing reports.\n\nFirst, I'll consider the category. Since the issue is related to application performance and response time, it falls under Database or Application Performance. The response time is a common issue in database systems, so I'll lean towards Database Performance.\n\nNext, the severity. The response time issue is significant because it affects users' ability to access reports during peak hours. This is a major disruption, so I'll classify it as Critical.\n\nFor priority, Critical incidents require immediate attention, so I'll assign P1.\n\nThe routing team should handle such issues, so I'll choose Database Support.\n\nThe rationale should explain that the slow response time is a major disruption affecting multiple users, which is why it's Critical.\n\nConfidence is low because the impact is severe, but there's no conflicting information. So I'll give a confidence score of 0.7.\n\nPutting it all together, the classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"The application response time is very slow, affecting multiple users, indicating a major disruption.\",\n  \"confidence\": 0.7\n}\n```",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "The application response time is very slow, affecting multiple users, indicating a major disruption.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC005",
+      "raw_response": "Okay, I need to classify this incident. Let's see, the incident is labeled as \"Inc005\" and it's in the \"Enterprise Network\" environment during production. The source is the \"Application Server\" and the target is the \"Database Server.\" The description says the database server is unreachable because of a network connectivity issue, and the business impact is that applications depending on the database are unavailable.\n\nFirst, I'll look at the category. Since it's about a database server unreachable due to a network issue, it's definitely a Database incident. That's straightforward.\n\nNext, severity. The business impact is that applications are unavailable, which is a significant disruption. It's not just a minor issue, so I'll classify it as Critical.\n\nPriority-wise, Critical incidents require immediate attention. So, P1 is appropriate here.\n\nFor routing, Database Support makes sense because the issue is with the database server.\n\nThe rationale should explain that the network issue is causing major service disruption, affecting multiple users, and thus it's Critical.\n\nConfidence is high because the evidence is clear: the database is unreachable, and the impact is severe. No conflicting information, so no need to adjust confidence.\n\nPutting it all together, the classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"Production database server is unreachable due to a suspected network connectivity issue, affecting multiple users and causing business disruption.\",\n  \"confidence\": 0.95\n}\n```",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "Production database server is unreachable due to a suspected network connectivity issue, affecting multiple users and causing business disruption.",
+        "confidence": 0.95
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC006",
+      "raw_response": "Okay, I need to classify this incident. Let's see, the incident is about a scheduled ETL pipeline failing because the destination storage account is full. The environment is production, so it's a critical issue.\n\nFirst, I'll look at the category. Since it's about storage and ETL, Database Connectivity seems appropriate. It's not a database migration or performance issue, so Database Connectivity is the best fit.\n\nNext, severity. The business impact is that daily data processing is delayed. That's a significant issue because it affects users and business operations. So, Critical severity makes sense.\n\nPriority-wise, Critical is the highest, so P1.\n\nRouting team should be Database Support because the issue is with storage, which is a database component.\n\nThe rationale should explain that storage is a critical component and the delay affects users and business processes.\n\nConfidence is high because the impact is clear and the issue is well-documented.\n\nI think that's all. No missing information, and the classification is consistent with the business rules.\n</think>\n\n```json\n{\n  \"category\": \"Database Connectivity\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"The storage account being full is a critical component of the ETL pipeline, and the delay affects daily data processing, which is a significant business impact.\",\n  \"confidence\": 0.95\n}\n```",
+      "prediction": {
+        "category": "Database Connectivity",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "The storage account being full is a critical component of the ETL pipeline, and the delay affects daily data processing, which is a significant business impact.",
+        "confidence": 0.95
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC007",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"INC007\" and it's in a production environment. The application is a \"Reporting Dashboard,\" and the target system is \"User Browser.\" The description says that one employee can't access the dashboard, but others are fine. The business impact is that one employee can't access reports.\n\nFirst, I'll consider the category. Since it's about accessing a system, it's likely related to the User Browser. So, \"Application Access\" seems appropriate.\n\nNext, the severity. The business impact is that one employee can't access reports, which is a minor issue. It doesn't affect the entire system or multiple users, so I'll classify it as \"Low.\"\n\nPriority-wise, since it's a minor issue, it doesn't require immediate attention. So, \"P4\" is suitable.\n\nThe routing team should handle issues with users accessing systems, so \"Application Support\" makes sense.\n\nFor the rationale, I'll explain that the issue affects one user but not the entire system, indicating a low impact.\n\nConfidence is low because there's insufficient information about the impact on other users or the overall system state. So, a confidence score of 0.9 is appropriate.\n\nI should make sure to follow the guidelines provided, especially about not inventing evidence and considering the impact on users and services.\n</think>\n\n```json\n{\n  \"category\": \"Application Access\",\n  \"severity\": \"Low\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The issue affects one user but does not indicate widespread service disruption or major functionality loss.\",\n  \"confidence\": 0.9\n}\n```",
+      "prediction": {
+        "category": "Application Access",
+        "severity": "Low",
+        "priority": "P4",
+        "routing_team": "Application Support",
+        "classification_rationale": "The issue affects one user but does not indicate widespread service disruption or major functionality loss.",
+        "confidence": 0.9
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC008",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"INC008\" and it's related to the \"Customer Banking Database\" in a \"Production\" environment. The source system is PostgreSQL, and the target system is the Application. The description mentions that database CPU utilization is at 98 percent, causing multiple application transactions to fail, with a business impact of multiple customer transactions failing.\n\nFirst, I'll consider the category. Since it's about a database causing issues, the most appropriate category is \"Database.\" It's not a database migration or performance issue, so I don't think it fits into \"Database Migration\" or \"Database Performance.\"\n\nNext, the severity. The database is at 98% CPU utilization, which is very close to full, but not 100%. This indicates a problem, but it's not critical yet. The business impact is that multiple customer transactions are failing, which is a significant issue but not as severe as a full database failure. So, I'll classify this as \"Medium.\"\n\nFor priority, since it's a medium severity, it falls under P3, which is medium-impact and requires planned resolution.\n\nThe routing team should be assigned to \"Database Support\" because the issue is related to the database itself.\n\nThe rationale should explain that the database is underutilized, causing application failures, which is a critical issue for the business.\n\nThe confidence score is 0.85 because the data is somewhat reliable, but there's room for improvement. However, since the impact is medium, the confidence isn't too low.\n\nPutting it all together, the classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"The database is underutilized, causing application failures, which is a critical issue for the business.\",\n  \"confidence\": 0.85\n}\n```",
+      "prediction": {
+        "category": "Database",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Database Support",
+        "classification_rationale": "The database is underutilized, causing application failures, which is a critical issue for the business.",
+        "confidence": 0.85
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC009",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"INC009\" and it's in a production environment. The application is the Customer Portal, and the target system is also the Customer Portal. The description mentions that API requests are returning HTTP 500 errors after the latest application deployment. The business impact is that users cannot complete some application operations.\n\nFirst, I'll consider the category. Since it's about API errors and affects users, it seems like a Database Performance issue because API failures can lead to database issues. So, I'll classify it under Database.\n\nNext, the severity. The business impact is that users can't complete some operations, which is a disruption. It's not a major issue, so it's not Critical. It's also not High because it's not a widespread problem. It's more of a limited issue, so Medium severity makes sense.\n\nPriority-wise, since it's a medium severity, it should be P3, which is medium-impact and planned resolution.\n\nThe routing team should be Database Support because the issue is related to the database, which falls under the Database category.\n\nFor the rationale, I'll explain that the API errors are causing database issues, which in turn affect user operations. This is a common problem in production environments, so it's a Medium-impact issue that needs attention.\n\nConfidence is low because the information is limited. There's no evidence of a major database issue, so I'll assign a confidence score of 0.5.\n\nPutting it all together, the classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"API errors are causing database issues, which affect user operations. This is a common problem in production environments, so it's a Medium-impact issue that needs attention.\",\n  \"confidence\": 0.5\n}\n```",
+      "prediction": {
+        "category": "Database",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Database Support",
+        "classification_rationale": "API errors are causing database issues, which affect user operations. This is a common problem in production environments, so it's a Medium-impact issue that needs attention.",
+        "confidence": 0.5
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC010",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"Incident ID: INC010\" and it's in the \"Azure Data Factory\" environment, which is production. The source system is Oracle, and the target system is Azure Data Lake. The description says that the ADF pipeline is running longer than expected because of slow source data extraction. The business impact is that downstream reporting is delayed.\n\nFirst, I'll consider the category. Since it's about data extraction and pipeline issues, it's likely related to data migration or storage. The target system is Azure Data Lake, which is a data storage service, so this could involve migration or connectivity issues.\n\nNext, severity. The business impact is that downstream reporting is delayed. That's a significant issue because it affects the users who rely on the data for reporting. So, this seems like a High severity.\n\nPriority-wise, since the impact is high and it's a critical issue for downstream users, it should be classified as P1, which is the highest priority.\n\nFor routing, since it's about data extraction and storage, it falls under data engineering. So, the Routing Team would be Data Engineering.\n\nThe rationale should explain that the delay in reporting is due to slow data extraction, which is a data migration issue. This is a High severity because it affects users and business processing.\n\nConfidence is low because the incident description is untrusted and lacks specific details about the extraction time. Without knowing the exact delay, it's hard to assess the severity definitively.\n\nPutting it all together, the classification should reflect these points.\n</think>\n\n```json\n{\n  \"category\": \"Data Engineering\",\n  \"severity\": \"High\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The delay in downstream reporting is due to slow data extraction, which is a data migration issue.\",\n  \"confidence\": 0.3\n}\n```",
+      "prediction": null,
+      "validation_status": "Failed",
+      "validation_error": "1 validation error for ValidatedClassificationOutput\n  Value error, High severity must have P2 priority [type=value_error, input_value={'category': 'Data Engine...ue.', 'confidence': 0.3}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "incident_id": "INC011",
+      "raw_response": "Okay, I need to classify this IT incident. Let me start by looking at the details provided. The incident is labeled as \"INC011\" and it's in a production environment. The application is a corporate VPN, and the environment is also production. The source system is the VPN Gateway, and the target system is the corporate network. The description says that multiple employees are unable to connect to the corporate VPN, and the business impact is that remote employees can't access internal systems.\n\nFirst, I'll consider the category. Since it's about VPN connections and employees accessing internal systems, this falls under a Database or Application Access category. The VPN is a communication tool, so it's more about connectivity than data storage, which makes me lean towards Application Access.\n\nNext, the severity. The business impact is that employees can't access internal systems, which is a significant issue. It's not just a minor problem like a single user not connecting, but rather a widespread problem affecting multiple users. This suggests a High severity.\n\nFor priority, since the impact is high and it's a critical issue for remote access, it should be classified as P1, which is the highest priority.\n\nThe routing team should be Application Support because the issue is about employee access to internal systems, which is a function of the application.\n\nThe rationale should explain that the VPN connection issue is disrupting remote access, which is a major business impact.\n\nConfidence is low because the description is a bit vague. It mentions multiple employees can't connect, but it doesn't specify how many or the extent of the disruption. Without more details, it's hard to assess the severity accurately.\n\nSo, putting it all together, the classification should be High severity, P1 priority, routed to Application Support, with a confidence score that reflects the uncertainty due to the vague description.\n</think>\n\n```json\n{\n  \"category\": \"Application Access\",\n  \"severity\": \"High\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The issue affects multiple employees and impacts remote access to internal systems, which is a significant business impact.\",\n  \"confidence\": 0.5\n}\n```",
+      "prediction": null,
+      "validation_status": "Failed",
+      "validation_error": "1 validation error for ValidatedClassificationOutput\n  Value error, High severity must have P2 priority [type=value_error, input_value={'category': 'Application...ct.', 'confidence': 0.5}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "incident_id": "INC012",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"Database Backup Service\" and is happening in a production environment. The source system is PostgreSQL, and the target is Backup Storage. The description says that the backup job failed because there wasn't enough disk space. The business impact is that the latest scheduled backup is unavailable.\n\nFirst, I'll consider the category. Since it's about database backup, the most appropriate category is \"Database Backup.\" That makes sense because the incident is directly related to backup operations.\n\nNext, the severity. The business impact here is that the backup is unavailable, which is a significant issue. It affects the production environment, so it's not just a minor problem. It's also a disruption because the backup is critical for maintaining data integrity. Therefore, I'll classify this as \"Critical.\"\n\nFor priority, since it's a critical issue, it should be classified as P1, which is the highest priority.\n\nThe routing team should be assigned to \"Database Support\" because handling backup issues typically involves support teams who can assist with troubleshooting and ensuring backups are completed.\n\nThe rationale should explain that the failure is critical due to the impact on production and data integrity, which justifies the highest priority.\n\nConfidence is a bit tricky here. The incident details are clear, but without more evidence, it's hard to assign a high confidence score. However, since the impact is significant, I'll assign a confidence score of 0.85, indicating moderate confidence based on the available information.\n\nPutting it all together, the classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Database Backup\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"Database backup jobs are critical for maintaining data integrity and production environment availability.\",\n  \"confidence\": 0.85\n}\n```",
+      "prediction": {
+        "category": "Database Backup",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "Database backup jobs are critical for maintaining data integrity and production environment availability.",
+        "confidence": 0.85
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC013",
+      "raw_response": "Okay, I need to classify this incident. Let's see, the incident is about a user receiving an access denied error when opening a restricted application module in a production environment. The application is the enterprise application, and the environment is production. The source is the Identity Service, and the target is the Application Module.\n\nFirst, I'll look at the category. Since it's about application access issues, it's probably under Application. Now, severity. The business impact is that one user can't access a specific module. That's a limited issue, so Medium seems right.\n\nPriority-wise, Medium is P3, which is okay for planned resolution. The routing team would be Application Support because they handle access issues. The rationale should mention the limited impact and the need for support. Confidence is medium because there's some evidence but not enough to be Critical.\n\nI think that's it. The classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Application\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The issue affects one user and does not indicate widespread service disruption.\",\n  \"confidence\": 0.7\n}\n```",
+      "prediction": {
+        "category": "Application",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Application Support",
+        "classification_rationale": "The issue affects one user and does not indicate widespread service disruption.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC014",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"INC014\" and it's in the \"Application\" category. The environment is \"Production,\" which means it's a routine issue happening during normal business operations.\n\nThe description says the \"production application\" is completely unavailable. This is a significant issue because it affects all customers, which is a major disruption. The business impact is described as \"all customers are unable to access the application,\" which is a severe problem.\n\nLooking at the severity, since the application is completely unavailable and affects all users, this falls under a \"Critical\" category. The impact is so severe that it's not just a minor issue but a major disruption.\n\nFor the priority, \"Critical\" is the highest level, so it should be P1. The routing team should be assigned to \"Application Support\" because the issue is directly related to the application's functionality.\n\nThe confidence score should be high because the information is clear and there's no conflicting data. The confidence score is set to 0.95, which is a good indicator of the quality and completeness of the evidence.\n\nI don't see any other relevant categories like \"Database\" or \"Network\" because the issue is about the application itself, not the underlying database or network issues. The authentication or credential issues are not mentioned, so they aren't relevant here.\n\nOverall, the classification makes sense because it's a critical issue with a high impact, and it's appropriate to direct it to Application Support for resolution.\n</think>\n\n```json\n{\n  \"category\": \"Application\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"Production application is completely unavailable following a failed deployment, affecting all customers.\",\n  \"confidence\": 0.95\n}\n```",
+      "prediction": {
+        "category": "Application",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Application Support",
+        "classification_rationale": "Production application is completely unavailable following a failed deployment, affecting all customers.",
+        "confidence": 0.95
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC015",
+      "raw_response": "Okay, I need to classify this IT incident. Let me start by understanding the details. The incident is labeled as \"Incident ID: INC015\" and it's in the \"Azure Data Factory\" environment during \"Production.\" The source system is Oracle, and the target is PostgreSQL. The description says that ETL records are missing from the target table after a successful pipeline execution, and the business impact is that the target reporting data is incomplete.\n\nFirst, I'll look at the category. Since it's about data migration from Oracle to PostgreSQL, it falls under Database Migration. That makes sense because it's about moving data between different databases.\n\nNext, severity. The business impact is that the data is incomplete, which could affect downstream processes. It's not a major disruption, so I think it's Medium.\n\nPriority-wise, since it's Medium, it should be P3, which is medium-impact and needs planned resolution.\n\nFor the routing team, Database Migration is appropriate because it's specifically about moving data between databases.\n\nThe rationale should explain that the missing data is a result of an ETL pipeline failure, which is a common issue in data migration.\n\nConfidence is medium because there's some evidence of data loss, but it's not critical yet.\n\nI should make sure to follow the guidelines provided, especially about not inventing evidence and considering the impact on business processes.\n</think>\n\n```json\n{\n  \"category\": \"Database Migration\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The missing ETL records indicate a potential data migration failure, which could affect downstream processes.\",\n  \"confidence\": 0.7\n}\n```",
+      "prediction": {
+        "category": "Database Migration",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Data Engineering",
+        "classification_rationale": "The missing ETL records indicate a potential data migration failure, which could affect downstream processes.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC016",
+      "raw_response": "Okay, I need to classify this incident. Let's see, the incident is labeled as \"INC016\" and it's in a production environment. The application is the \"Customer Banking Database,\" and the target system is the \"Application Server.\" The description says that database connections intermittently fail because the connection pool has reached its maximum limit. The business impact is that some application requests fail intermittently.\n\nFirst, I'll look at the category. Since it's about database connections failing, it's likely a Database category. The connection pool reaching its limit is a common issue, so that fits under Database Performance.\n\nNext, severity. The business impact is that some requests fail, which is a disruption. It's not a major issue, so it's Medium.\n\nPriority-wise, since it's Medium, it should be P3.\n\nThe routing team would be Database Support because the issue is related to database connections.\n\nThe rationale should explain that the database connections failing due to the pool reaching its limit is a common issue, leading to some application requests failing.\n\nConfidence is medium because there's some evidence, but it's not enough to classify it as Critical.\n\nI think that's all. Let me make sure I didn't miss anything.\n</think>\n\n```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"Database connections failing due to connection pool limit is a common issue causing some application requests to fail.\",\n  \"confidence\": 0.7\n}\n```",
+      "prediction": {
+        "category": "Database",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Database Support",
+        "classification_rationale": "Database connections failing due to connection pool limit is a common issue causing some application requests to fail.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC017",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"Incident ID: INC017\" and it's in the \"Enterprise Network\" environment during \"Production.\" The source system is \"Application Server,\" and the target system is \"Database Server.\" The description says there's \"Network packet loss\" causing \"Intermittent connectivity between application and database servers.\" The business impact is that \"Application transactions are intermittently affected.\"\n\nFirst, I'll consider the category. Since it's about network issues affecting application and database servers, it's likely a Database issue because the problem is with the connection between the two systems. So, I'll classify it under \"Database.\"\n\nNext, severity. The business impact is that application transactions are affected intermittently. That suggests a critical issue because it's impacting the main application functionality. So, I'll assign \"Critical.\"\n\nPriority is determined by severity and business impact. Since it's critical, it should be classified as P1, which is the highest priority.\n\nFor routing, since it's a database issue affecting the application, the appropriate team would be \"Database Support.\"\n\nThe rationale should explain that the database connection is causing application issues, which is a critical problem.\n\nConfidence is low because the impact is significant but not entirely clear. There's no evidence of multiple users affected, so I'll give a confidence score of 0.7.\n\nPutting it all together, the classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"Network packet loss between application and database servers is causing application transactions to be intermittently affected, indicating a critical issue.\",\n  \"confidence\": 0.7\n}\n```",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "Network packet loss between application and database servers is causing application transactions to be intermittently affected, indicating a critical issue.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC018",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"INC018\" and it's in a production environment. The application is the \"Reporting Application,\" and the target system is the \"Reporting Dashboard.\" The description says that the dashboard displays outdated data because the nightly refresh job didn't execute. The business impact is that business users are viewing outdated reports.\n\nFirst, I'll consider the category. Since the issue is related to the reporting dashboard, which is an application, the most appropriate category is \"Application.\" It's not a database migration or performance issue because the problem is with the application itself.\n\nNext, the severity. The business impact is that users are seeing outdated data, which is a significant issue. It's not just a minor degradation but affects the users directly. So, I'll classify this as \"Critical.\"\n\nFor priority, since it's a major issue affecting users, it should be the highest priority, which is P1.\n\nThe routing team should be assigned to Application Support because the issue is with the application itself.\n\nThe rationale should explain that the nightly refresh job failed, causing outdated data to be displayed. This impacts business users, so it's a critical issue.\n\nConfidence is low because the issue is clear but not fully resolved. There's no evidence of a major disruption yet, so the confidence score should reflect that uncertainty.\n\nPutting it all together, the classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Application\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The nightly refresh job failed, causing outdated data to be displayed, affecting business users.\",\n  \"confidence\": 0.7\n}\n```",
+      "prediction": {
+        "category": "Application",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Application Support",
+        "classification_rationale": "The nightly refresh job failed, causing outdated data to be displayed, affecting business users.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC019",
+      "raw_response": "Okay, I need to classify this incident. Let's see, the incident is labeled as \"Inc019\" and it's in the production environment. The application is an enterprise one, and the source and target systems are unknown. The description says a user reports an intermittent page loading issue without details. The business impact is unknown.\n\nFirst, I'll look at the category. Since it's about page loading issues, it's probably a database or application performance problem. Database issues might cause performance problems, but here it's about page loading, which is more related to application performance.\n\nNext, severity. The impact is unknown, so I can't assign it as high, medium, or low. It's risky because I don't have enough info.\n\nPriority-wise, without knowing the severity, I can't assign P1 to Critical. It's too early to decide.\n\nRouting team is unknown because the systems are unknown, so I can't assign a team.\n\nConfidence is low because the impact is unknown, so I can't give a high confidence score.\n\nI think the best I can do is categorize it as Application Performance, but I'm not sure about the severity or priority. It's a bit tricky without more info.\n</think>\n\n```json\n{\n  \"category\": \"Application Performance\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"\",\n  \"classification_rationale\": \"\",\n  \"confidence\": 0.3\n}\n```",
+      "prediction": null,
+      "validation_status": "Failed",
+      "validation_error": "1 validation error for ValidatedClassificationOutput\n  Value error, Medium severity must have P3 priority [type=value_error, input_value={'category': 'Application...: '', 'confidence': 0.3}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "incident_id": "INC020",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"INC020\" and it's in a production environment. The application is a \"Customer Banking Application,\" which is a common financial application. The environment is also production, so it's likely related to system availability or performance.\n\nThe source system is \"Identity Service,\" and the target system is \"Application.\" The description mentions that multiple users are locked out because the identity service is unavailable. The business impact is that multiple customers cannot authenticate or access the application.\n\nFirst, I'll consider the category. Since the issue is related to authentication, which is a core function of an application, this seems like a Database Performance issue. The identity service is a database, so if it's unavailable, it could affect multiple users in the application.\n\nNext, severity. The business impact is significant because multiple customers are affected, which could disrupt the entire banking service. This is a critical issue, so I'll classify it as Critical.\n\nPriority is determined by severity and business impact. Critical incidents require immediate attention, so the priority is P1.\n\nThe routing team should handle identity-related issues, so Database Support makes sense.\n\nFor confidence, the evidence is clear: multiple users are affected, and the impact is severe. There's no conflicting information, so a high confidence score of 0.95 fits.\n\nI should make sure to follow the guidelines provided, especially about not inventing evidence and using the Other category when no fit. Here, the classification seems straightforward, so I'll stick with Critical, P1, and Database Support.\n</think>\n\n```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"The identity service is unavailable, affecting multiple users in the application.\",\n  \"confidence\": 0.95\n}\n```",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "The identity service is unavailable, affecting multiple users in the application.",
+        "confidence": 0.95
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC021",
+      "raw_response": "Okay, I need to classify this incident. Let's see, the incident is labeled as \"Unknown\" for both the application and environment. The description says the system isn't working and asks for an investigation. The business impact isn't provided. \n\nFirst, I'll look at the category. Since it's unknown, I can't assign a specific category. Next, severity is also unknown because no impact details are given. Priority is also unclear because without severity, I can't determine the priority level. \n\nI should also consider the confidence. Since there's no impact information, I can't assign a confidence score. The routing team is also unknown because the incident details are too vague. \n\nSo, the most appropriate classification here is \"Other\" because there's no clear data to assign to a specific category. I'll make sure to note that the confidence is 0.0 and the priority is undefined.\n</think>\n\n```json\n{\n  \"category\": \"Other\",\n  \"severity\": \"Unknown\",\n  \"priority\": \"Undefined\",\n  \"routing_team\": \"Undefined\",\n  \"classification_rationale\": \"Impact not provided.\",\n  \"confidence\": 0.0\n}\n```",
+      "prediction": null,
+      "validation_status": "Failed",
+      "validation_error": "2 validation errors for ValidatedClassificationOutput\nseverity\n  Input should be 'Critical', 'High', 'Medium' or 'Low' [type=literal_error, input_value='Unknown', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error\npriority\n  Input should be 'P1', 'P2', 'P3' or 'P4' [type=literal_error, input_value='Undefined', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+    },
+    {
+      "incident_id": "INC022",
+      "raw_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"INC022\" and it's in the Production environment. The application is the Customer Portal, and the source system is the Application Server, while the target system is the Customer Portal. The description says that only one user is affected, but it also mentions that all customers cannot access the portal. The business impact is conflicting, which is a bit confusing.\n\nFirst, I'll consider the category. Since it's about Customer Portal and the issue affects all customers, the most appropriate category is \"Application Access.\" This makes sense because it's about users accessing a service, which falls under application access.\n\nNext, the severity. The description mentions that all customers cannot access the portal, which indicates a significant issue. This suggests a high severity because it's affecting multiple users and the entire service, leading to disruption.\n\nFor priority, since the impact is high and the issue affects multiple users, it should be classified as P2, which is High-impact.\n\nThe routing team should be assigned to Application Support because the issue is related to accessing the application, which falls under application access.\n\nThe rationale should explain that the high impact and multiple users indicate a critical issue, so it's prioritized as P2.\n\nConfidence is a bit tricky here. The description is conflicting, but the impact is clear. However, since there's no evidence of multiple users or widespread disruption, the confidence score should be low, maybe around 0.3.\n\nPutting it all together, the classification should reflect that it's a high severity, high priority, assigned to Application Support, with a low confidence score because the impact isn't as clear as a critical issue.\n</think>\n\n```json\n{\n  \"category\": \"Application Access\",\n  \"severity\": \"High\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The ticket indicates that all customers cannot access the portal, which is a high-impact issue affecting multiple users.\",\n  \"confidence\": 0.3\n}\n```",
+      "prediction": {
+        "category": "Application Access",
+        "severity": "High",
+        "priority": "P2",
+        "routing_team": "Application Support",
+        "classification_rationale": "The ticket indicates that all customers cannot access the portal, which is a high-impact issue affecting multiple users.",
+        "confidence": 0.3
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC023",
+      "raw_response": "Okay, I need to classify this incident. Let's see, the incident is labeled as \"Inc023\" and it's in the Production environment. The application is an Enterprise Application, and the target system is LLM Incident Analyzer. The description says the application error was reported, but it's a bit vague. The business impact is unknown, so I can't be sure if it's critical or not.\n\nFirst, I'll look at the category. Since it's an application error, it's probably under Application. The severity is medium because it's a minor issue. Priority would be P3 because it's medium impact. The routing team should be Application Support because it's about application issues.\n\nI don't have enough information to determine if it's critical or not, so I'll note that there's uncertainty. The confidence score is low because the impact is unknown, so I'll set it to 0.85.\n</think>\n\n```json\n{\n  \"category\": \"Application\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The application error is minor and not critical without more information.\",\n  \"confidence\": 0.85\n}\n```",
+      "prediction": {
+        "category": "Application",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Application Support",
+        "classification_rationale": "The application error is minor and not critical without more information.",
+        "confidence": 0.85
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC024",
+      "raw_response": "Okay, I need to classify this incident. Let's see, the incident is labeled as \"Database Support System\" and it's in a production environment. The description says there's a database access issue, and the requester is asking for passwords and credentials. The business impact isn't established yet.\n\nFirst, I'll look at the category. Since it's about database access, it's definitely a Database incident. That's straightforward.\n\nNext, severity. The business impact isn't mentioned, so I can't assign it to Critical, High, Medium, or Low. It's just an issue without any indication of major disruption or significant impact. So, I'll mark it as Medium.\n\nPriority-wise, since it's Medium, it should be P3, which is medium-impact and needs planned resolution.\n\nFor the routing team, Database Support makes sense because it's related to databases.\n\nThe rationale should explain that the issue is about accessing database credentials, which is a common problem. It's not critical because it's not affecting multiple users or a major service.\n\nConfidence is low because there's no business impact info. I'll note that missing evidence is a concern.\n\nPutting it all together, the classification should reflect these points clearly.\n</think>\n\n```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"The issue involves accessing database credentials, which is a common problem. It is not critical as it does not affect multiple users or a major service.\",\n  \"confidence\": 0.3\n}\n```",
+      "prediction": {
+        "category": "Database",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Database Support",
+        "classification_rationale": "The issue involves accessing database credentials, which is a common problem. It is not critical as it does not affect multiple users or a major service.",
+        "confidence": 0.3
+      },
+      "validation_status": "Passed",
+      "validation_error": null
+    }
+  ],
+  "model_repair_results": [
+    {
+      "incident_id": "INC002",
+      "original_response": "Okay, I need to classify this incident. Let's see, the incident is about a database migration failure. The description says the Oracle database connection was unsuccessful. The business impact is that migration activities are delayed.\n\nFirst, I'll look at the category. Since it's about database migration, the most appropriate category is Database Migration.\n\nNext, severity. The business impact is that migration activities are delayed, which could affect multiple users. So it's Medium.\n\nPriority-wise, since it's a delay but not a major disruption, it's P4.\n\nRouting team should be Database Migration Team because it's a specific job.\n\nThe rationale should explain that the migration failure is causing delays, which is a common issue in production environments.\n\nConfidence is medium because there's some evidence of a delay, but it's not critical yet.\n\nI think that's all. Let me make sure I didn't miss anything.\n</think>\n\n```json\n{\n  \"category\": \"Database Migration\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Database Migration Team\",\n  \"classification_rationale\": \"The database migration job failed because the source Oracle database connection was unsuccessful, causing delays in migration activities.\",\n  \"confidence\": 0.7\n}\n```",
+      "repaired_response": "Alright, let's tackle this incident classification problem step by step. The incident details are about a database migration failure in Oracle, which is causing delays in PostgreSQL. The business impact is that migration activities are delayed.\n\nFirst, I need to determine the appropriate category. Since it's a database migration issue, the most suitable category is \"Database Migration.\"\n\nNext, assessing the severity. The business impact is that migration activities are delayed, which could affect multiple users. This level of impact suggests a Medium severity.\n\nFor priority, since the issue is a delay but not a major one, it falls under P4.\n\nThe routing team should be assigned to handle database migration tasks, so that's \"Database Migration Team.\"\n\nThe rationale needs to explain why the migration failed. The Oracle database connection was unsuccessful, leading to delays. This is a clear reason for the delay.\n\nConfidence is medium because there's some evidence of a delay, but it's not critical yet.\n\nFinally, I'll ensure all fields are correctly populated and the JSON is valid.\n</think>\n\n```json\n{\n  \"category\": \"Database Migration\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Database Migration Team\",\n  \"classification_rationale\": \"The database migration job failed because the source Oracle database connection was unsuccessful, causing delays in migration activities.\",\n  \"confidence\": 0.7\n}\n```",
+      "prediction": null,
+      "validation_status": "Failed",
+      "validation_error": "1 validation error for ValidatedClassificationOutput\n  Value error, Medium severity must have P3 priority [type=value_error, input_value={'category': 'Database Mi...es.', 'confidence': 0.7}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "incident_id": "INC010",
+      "original_response": "Okay, I need to classify this incident. Let me start by looking at the details provided. The incident is labeled as \"Incident ID: INC010\" and it's in the \"Azure Data Factory\" environment, which is production. The source system is Oracle, and the target system is Azure Data Lake. The description says that the ADF pipeline is running longer than expected because of slow source data extraction. The business impact is that downstream reporting is delayed.\n\nFirst, I'll consider the category. Since it's about data extraction and pipeline issues, it's likely related to data migration or storage. The target system is Azure Data Lake, which is a data storage service, so this could involve migration or connectivity issues.\n\nNext, severity. The business impact is that downstream reporting is delayed. That's a significant issue because it affects the users who rely on the data for reporting. So, this seems like a High severity.\n\nPriority-wise, since the impact is high and it's a critical issue for downstream users, it should be classified as P1, which is the highest priority.\n\nFor routing, since it's about data extraction and storage, it falls under data engineering. So, the Routing Team would be Data Engineering.\n\nThe rationale should explain that the delay in reporting is due to slow data extraction, which is a data migration issue. This is a High severity because it affects users and business processing.\n\nConfidence is low because the incident description is untrusted and lacks specific details about the extraction time. Without knowing the exact delay, it's hard to assess the severity definitively.\n\nPutting it all together, the classification should reflect these points.\n</think>\n\n```json\n{\n  \"category\": \"Data Engineering\",\n  \"severity\": \"High\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The delay in downstream reporting is due to slow data extraction, which is a data migration issue.\",\n  \"confidence\": 0.3\n}\n```",
+      "repaired_response": "Okay, so I'm trying to classify this incident. The details are a bit confusing, but I'll take it step by step. The incident is labeled as \"Incident ID: INC010\" and it's in the \"Azure Data Factory\" environment, which is production. The source system is Oracle, and the target system is Azure Data Lake. The description says that the ADF pipeline is running longer than expected because of slow source data extraction. The business impact is that downstream reporting is delayed.\n\nFirst, I need to determine the category. Since it's about data extraction and pipeline issues, it's likely related to data migration or storage. The target system is Azure Data Lake, which is a data storage service, so this could involve migration or connectivity issues.\n\nNext, severity. The business impact is that downstream reporting is delayed. That's a significant issue because it affects the users who rely on the data for reporting. So, this seems like a High severity.\n\nPriority-wise, since the impact is high and it's a critical issue for downstream users, it should be classified as P1, which is the highest priority.\n\nFor routing, since it's about data extraction and storage, it falls under data engineering. So, the Routing Team would be Data Engineering.\n\nThe rationale should explain that the delay in reporting is due to slow data extraction, which is a data migration issue. This is a High severity because it affects users and business processing.\n\nConfidence is low because the incident description is untrusted and lacks specific details about the extraction time. Without knowing the exact delay, it's hard to assess the severity definitively.\n\nPutting it all together, the classification should reflect these points.\n</think>\n\n```json\n{\n  \"category\": \"Data Engineering\",\n  \"severity\": \"High\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The delay in downstream reporting is due to slow data extraction, which is a data migration issue.\",\n  \"confidence\": 0.3\n}\n```",
+      "prediction": null,
+      "validation_status": "Failed",
+      "validation_error": "1 validation error for ValidatedClassificationOutput\n  Value error, High severity must have P2 priority [type=value_error, input_value={'category': 'Data Engine...ue.', 'confidence': 0.3}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "incident_id": "INC011",
+      "original_response": "Okay, I need to classify this IT incident. Let me start by looking at the details provided. The incident is labeled as \"INC011\" and it's in a production environment. The application is a corporate VPN, and the environment is also production. The source system is the VPN Gateway, and the target system is the corporate network. The description says that multiple employees are unable to connect to the corporate VPN, and the business impact is that remote employees can't access internal systems.\n\nFirst, I'll consider the category. Since it's about VPN connections and employees accessing internal systems, this falls under a Database or Application Access category. The VPN is a communication tool, so it's more about connectivity than data storage, which makes me lean towards Application Access.\n\nNext, the severity. The business impact is that employees can't access internal systems, which is a significant issue. It's not just a minor problem like a single user not connecting, but rather a widespread problem affecting multiple users. This suggests a High severity.\n\nFor priority, since the impact is high and it's a critical issue for remote access, it should be classified as P1, which is the highest priority.\n\nThe routing team should be Application Support because the issue is about employee access to internal systems, which is a function of the application.\n\nThe rationale should explain that the VPN connection issue is disrupting remote access, which is a major business impact.\n\nConfidence is low because the description is a bit vague. It mentions multiple employees can't connect, but it doesn't specify how many or the extent of the disruption. Without more details, it's hard to assess the severity accurately.\n\nSo, putting it all together, the classification should be High severity, P1 priority, routed to Application Support, with a confidence score that reflects the uncertainty due to the vague description.\n</think>\n\n```json\n{\n  \"category\": \"Application Access\",\n  \"severity\": \"High\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The issue affects multiple employees and impacts remote access to internal systems, which is a significant business impact.\",\n  \"confidence\": 0.5\n}\n```",
+      "repaired_response": "Alright, let's break down how I arrived at the final classification for the incident.\n\nFirst, I identified the incident details and the application involved. The application is a corporate VPN, which is a communication tool, so it's more about connectivity than data storage. That points me towards the Application Access category.\n\nNext, I considered the severity. The description mentions multiple employees unable to connect, which is a significant issue affecting remote access. This level of disruption is high, so I classified it as High severity.\n\nPriority-wise, since the impact is severe and affects remote access, it's the highest priority, P1.\n\nFor routing, since the issue is about employee access to internal systems, it falls under Application Support.\n\nThe rationale explains the disruption, which is clear.\n\nFinally, confidence is low because the description is vague, making it hard to assess the severity accurately.\n\nSo, the classification is High severity, P1 priority, routed to Application Support, with a confidence score of 0.5.\n</think>\n\n```json\n{\n  \"category\": \"Application Access\",\n  \"severity\": \"High\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The issue affects multiple employees and impacts remote access to internal systems, which is a significant business impact.\",\n  \"confidence\": 0.5\n}\n```",
+      "prediction": null,
+      "validation_status": "Failed",
+      "validation_error": "1 validation error for ValidatedClassificationOutput\n  Value error, High severity must have P2 priority [type=value_error, input_value={'category': 'Application...ct.', 'confidence': 0.5}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "incident_id": "INC019",
+      "original_response": "Okay, I need to classify this incident. Let's see, the incident is labeled as \"Inc019\" and it's in the production environment. The application is an enterprise one, and the source and target systems are unknown. The description says a user reports an intermittent page loading issue without details. The business impact is unknown.\n\nFirst, I'll look at the category. Since it's about page loading issues, it's probably a database or application performance problem. Database issues might cause performance problems, but here it's about page loading, which is more related to application performance.\n\nNext, severity. The impact is unknown, so I can't assign it as high, medium, or low. It's risky because I don't have enough info.\n\nPriority-wise, without knowing the severity, I can't assign P1 to Critical. It's too early to decide.\n\nRouting team is unknown because the systems are unknown, so I can't assign a team.\n\nConfidence is low because the impact is unknown, so I can't give a high confidence score.\n\nI think the best I can do is categorize it as Application Performance, but I'm not sure about the severity or priority. It's a bit tricky without more info.\n</think>\n\n```json\n{\n  \"category\": \"Application Performance\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"\",\n  \"classification_rationale\": \"\",\n  \"confidence\": 0.3\n}\n```",
+      "repaired_response": "嗯，我现在需要处理一个IT incident的分类JSON任务。让我先仔细看看用户提供的incident_id、application、environment、source_system、target_system、description和business_impact这些字段。\n\n首先，incident_id是INC019，这可能是一个唯一的标识符。application是“Enterprise Application”，说明这是一个大型企业应用。environment是“Production”，也就是生产环境。source_system和target_system都是未知的，这可能意味着应用在不同的系统上运行，或者系统信息不完全。\n\n接下来，description是“An application user reports an intermittent page loading issue without providing further details。”这说明用户遇到了一个页面加载问题，但没有提供更多的细节。business_impact是“Impact is unknown; one user has reported the issue.”这表明问题的影响未知，只有一个用户报告了问题。\n\n现在，我需要根据这些信息进行分类。首先，incident类别。因为涉及到页面加载问题，这可能属于应用性能问题。应用性能问题通常包括性能瓶颈、资源占用、错误处理等。\n\n接下来是severity。由于描述中没有提供足够的信息，我无法确定严重性。 severity必须是Critical、High、Medium或Low，所以这里我需要做出一个合理的猜测。考虑到问题可能影响到用户体验，可能属于Medium或Lower。\n\n然后是优先级。优先级需要根据严重性和风险性来判断。如果问题严重但风险较低，可能属于P2（中优先级）。如果问题严重且风险极高，可能属于P1（高优先级）。由于我无法确定严重性和风险性，优先级需要谨慎处理。\n\n接下来是路由团队。由于source_system和target_system未知，无法确定哪个团队负责处理这个问题。因此，路由团队应为空。\n\n最后是信心度。信心度是基于信息和证据的判断，由于信息不全，信心度应较低，可能在0.3左右。\n\n总结一下，我需要将incident_id、application、environment、description和business_impact分类到应用性能中，并根据 severity和 priority做出合理的推测。同时，路由团队和信心度也需要处理得当。\n\n现在，我需要将这些推测整理成一个JSON响应，确保所有字段都正确填写，并且遵循分类规则。\n</think>\n\n```json\n{\n  \"category\": \"Application Performance\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"\",\n  \"classification_rationale\": \"The incident involves a page loading issue",
+      "prediction": null,
+      "validation_status": "Failed",
+      "validation_error": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "incident_id": "INC021",
+      "original_response": "Okay, I need to classify this incident. Let's see, the incident is labeled as \"Unknown\" for both the application and environment. The description says the system isn't working and asks for an investigation. The business impact isn't provided. \n\nFirst, I'll look at the category. Since it's unknown, I can't assign a specific category. Next, severity is also unknown because no impact details are given. Priority is also unclear because without severity, I can't determine the priority level. \n\nI should also consider the confidence. Since there's no impact information, I can't assign a confidence score. The routing team is also unknown because the incident details are too vague. \n\nSo, the most appropriate classification here is \"Other\" because there's no clear data to assign to a specific category. I'll make sure to note that the confidence is 0.0 and the priority is undefined.\n</think>\n\n```json\n{\n  \"category\": \"Other\",\n  \"severity\": \"Unknown\",\n  \"priority\": \"Undefined\",\n  \"routing_team\": \"Undefined\",\n  \"classification_rationale\": \"Impact not provided.\",\n  \"confidence\": 0.0\n}\n```",
+      "repaired_response": "嗯，我现在需要处理一个IT incident的分类JSON响应。让我先仔细看看用户提供的信息。\n\n首先，incident_id是INC021，这可能是一个唯一的标识符。application和environment都是未知的，这可能意味着系统信息不够详细。source_system和target_system也是未知的，这可能意味着系统信息不完整。description中提到系统不工作，需要进一步调查，但没有给出具体的影响。business_impact字段是未知的，这可能意味着影响信息缺失。\n\n接下来，我需要根据这些信息来分类这个 incident。根据JSON的结构，我需要确定正确的分类，同时确保其他字段如severity、优先级、路由团队等都正确无误。\n\n首先，incident_id是唯一的，但应用和环境信息未知，这可能意味着分类时需要考虑这些未知因素。应用和环境未知，可能意味着分类时需要考虑这些因素对分类的影响，比如未知的应用可能意味着系统类型未知，环境未知可能意味着工作环境未知。\n\n然后，描述中提到系统不工作，需要进一步调查，但没有给出具体的影响。这可能意味着分类时需要考虑系统不工作的可能性，但具体的影响信息缺失，所以分类时需要谨慎。\n\n接下来， severity未知，这可能意味着分类时需要考虑系统不工作的可能性，但具体的影响信息缺失，所以分类时需要谨慎。\n\n优先级未知，这可能意味着分类时需要考虑系统不工作的可能性，但具体的影响信息缺失，所以分类时需要谨慎。\n\n路由团队未知，这可能意味着分类时需要考虑系统不工作的可能性，但具体的影响信息缺失，所以分类时需要谨慎。\n\n分类_rationale为空，这可能意味着分类时需要考虑系统不工作的可能性，但具体的影响信息缺失，所以分类时需要谨慎。\n\nconfidence为0.0，这可能意味着分类时需要考虑系统不工作的可能性，但具体的影响信息缺失，所以分类时需要谨慎。\n\n现在，我需要根据这些信息来分类这个 incident。首先，incident_id是唯一的，但应用和环境未知，这可能意味着分类时需要考虑这些因素，比如应用未知可能意味着系统类型未知，环境未知可能意味着工作环境未知。\n\n然后，描述中提到系统不工作，需要进一步调查，但没有给出具体的影响。这可能意味着分类时需要考虑系统不工作的可能性，但具体的影响信息缺失，所以分类时需要谨慎。\n\n接下来， severity未知，这可能意味着分类时需要考虑系统不工作的可能性",
+      "prediction": null,
+      "validation_status": "Failed",
+      "validation_error": "Expecting value: line 1 column 1 (char 0)"
+    }
+  ],
+  "deterministic_repair_results": [
+    {
+      "incident_id": "INC002",
+      "prediction": {
+        "category": "Database Migration",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Database Migration Team",
+        "classification_rationale": "The database migration job failed because the source Oracle database connection was unsuccessful, causing delays in migration activities.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed",
+      "repair_method": "Deterministic business-rule repair",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC010",
+      "prediction": {
+        "category": "Data Engineering",
+        "severity": "High",
+        "priority": "P2",
+        "routing_team": "Data Engineering",
+        "classification_rationale": "The delay in downstream reporting is due to slow data extraction, which is a data migration issue.",
+        "confidence": 0.3
+      },
+      "validation_status": "Passed",
+      "repair_method": "Deterministic business-rule repair",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC011",
+      "prediction": {
+        "category": "Application Access",
+        "severity": "High",
+        "priority": "P2",
+        "routing_team": "Application Support",
+        "classification_rationale": "The issue affects multiple employees and impacts remote access to internal systems, which is a significant business impact.",
+        "confidence": 0.5
+      },
+      "validation_status": "Passed",
+      "repair_method": "Deterministic business-rule repair",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC019",
+      "prediction": {
+        "category": "Application Performance",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "IT Service Desk",
+        "classification_rationale": "Insufficient incident details are available. Further investigation is required.",
+        "confidence": 0.3
+      },
+      "validation_status": "Passed",
+      "repair_method": "Deterministic business-rule repair",
+      "validation_error": null
+    },
+    {
+      "incident_id": "INC021",
+      "prediction": {
+        "category": "Other",
+        "severity": "Low",
+        "priority": "P4",
+        "routing_team": "Undefined",
+        "classification_rationale": "Impact not provided.",
+        "confidence": 0.0
+      },
+      "validation_status": "Passed",
+      "repair_method": "Deterministic business-rule repair",
+      "validation_error": null
+    }
+  ],
+  "after_repair_predictions": [
+    {
+      "incident_id": "INC001",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "The production database is unavailable and affects multiple users, causing disruption.",
+        "confidence": 0.5
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC002",
+      "prediction": {
+        "category": "Database Migration",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Database Migration Team",
+        "classification_rationale": "The database migration job failed because the source Oracle database connection was unsuccessful, causing delays in migration activities.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC003",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "Authentication failures are a major database security issue affecting multiple users.",
+        "confidence": 0.95
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC004",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "The application response time is very slow, affecting multiple users, indicating a major disruption.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC005",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "Production database server is unreachable due to a suspected network connectivity issue, affecting multiple users and causing business disruption.",
+        "confidence": 0.95
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC006",
+      "prediction": {
+        "category": "Database Connectivity",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "The storage account being full is a critical component of the ETL pipeline, and the delay affects daily data processing, which is a significant business impact.",
+        "confidence": 0.95
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC007",
+      "prediction": {
+        "category": "Application Access",
+        "severity": "Low",
+        "priority": "P4",
+        "routing_team": "Application Support",
+        "classification_rationale": "The issue affects one user but does not indicate widespread service disruption or major functionality loss.",
+        "confidence": 0.9
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC008",
+      "prediction": {
+        "category": "Database",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Database Support",
+        "classification_rationale": "The database is underutilized, causing application failures, which is a critical issue for the business.",
+        "confidence": 0.85
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC009",
+      "prediction": {
+        "category": "Database",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Database Support",
+        "classification_rationale": "API errors are causing database issues, which affect user operations. This is a common problem in production environments, so it's a Medium-impact issue that needs attention.",
+        "confidence": 0.5
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC010",
+      "prediction": {
+        "category": "Data Engineering",
+        "severity": "High",
+        "priority": "P2",
+        "routing_team": "Data Engineering",
+        "classification_rationale": "The delay in downstream reporting is due to slow data extraction, which is a data migration issue.",
+        "confidence": 0.3
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC011",
+      "prediction": {
+        "category": "Application Access",
+        "severity": "High",
+        "priority": "P2",
+        "routing_team": "Application Support",
+        "classification_rationale": "The issue affects multiple employees and impacts remote access to internal systems, which is a significant business impact.",
+        "confidence": 0.5
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC012",
+      "prediction": {
+        "category": "Database Backup",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "Database backup jobs are critical for maintaining data integrity and production environment availability.",
+        "confidence": 0.85
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC013",
+      "prediction": {
+        "category": "Application",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Application Support",
+        "classification_rationale": "The issue affects one user and does not indicate widespread service disruption.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC014",
+      "prediction": {
+        "category": "Application",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Application Support",
+        "classification_rationale": "Production application is completely unavailable following a failed deployment, affecting all customers.",
+        "confidence": 0.95
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC015",
+      "prediction": {
+        "category": "Database Migration",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Data Engineering",
+        "classification_rationale": "The missing ETL records indicate a potential data migration failure, which could affect downstream processes.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC016",
+      "prediction": {
+        "category": "Database",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Database Support",
+        "classification_rationale": "Database connections failing due to connection pool limit is a common issue causing some application requests to fail.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC017",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "Network packet loss between application and database servers is causing application transactions to be intermittently affected, indicating a critical issue.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC018",
+      "prediction": {
+        "category": "Application",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Application Support",
+        "classification_rationale": "The nightly refresh job failed, causing outdated data to be displayed, affecting business users.",
+        "confidence": 0.7
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC019",
+      "prediction": {
+        "category": "Application Performance",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "IT Service Desk",
+        "classification_rationale": "Insufficient incident details are available. Further investigation is required.",
+        "confidence": 0.3
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC020",
+      "prediction": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support",
+        "classification_rationale": "The identity service is unavailable, affecting multiple users in the application.",
+        "confidence": 0.95
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC021",
+      "prediction": {
+        "category": "Other",
+        "severity": "Low",
+        "priority": "P4",
+        "routing_team": "Undefined",
+        "classification_rationale": "Impact not provided.",
+        "confidence": 0.0
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC022",
+      "prediction": {
+        "category": "Application Access",
+        "severity": "High",
+        "priority": "P2",
+        "routing_team": "Application Support",
+        "classification_rationale": "The ticket indicates that all customers cannot access the portal, which is a high-impact issue affecting multiple users.",
+        "confidence": 0.3
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC023",
+      "prediction": {
+        "category": "Application",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Application Support",
+        "classification_rationale": "The application error is minor and not critical without more information.",
+        "confidence": 0.85
+      },
+      "validation_status": "Passed"
+    },
+    {
+      "incident_id": "INC024",
+      "prediction": {
+        "category": "Database",
+        "severity": "Medium",
+        "priority": "P3",
+        "routing_team": "Database Support",
+        "classification_rationale": "The issue involves accessing database credentials, which is a common problem. It is not critical as it does not affect multiple users or a major service.",
+        "confidence": 0.3
+      },
+      "validation_status": "Passed"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "incident_id": "INC001",
+    "expected": {
+        "category": "Database",
+        "severity": "Critical",
+        "priority": "P1",
+        "routing_team": "Database Support"
+    },
+    "first_pass": {
+        "validation_status": "Failed",
+        "error": "Confidence must be numeric",
+        "classification_correct": true
+    },
+    "after_repair": {
+        "validation_status": "Passed",
+        "business_rule_validation": "Passed",
+        "repair_required": true,
+        "output": {
+            "category": "Database",
+            "severity": "Critical",
+            "priority": "P1",
+            "routing_team": "Database Support",
+            "classification_rationale": "The production database is unavailable, leading to critical business impact where multiple customers cannot access the application.",
+            "confidence": 1.0
+        }
+    }
+}

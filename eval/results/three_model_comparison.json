@@ -1,0 +1,146 @@
+{
+  "Qwen": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dataset_size": 24,
+    "first_pass_validation": {
+      "passed": 21,
+      "failed": 3,
+      "pass_rate": 0.875
+    },
+    "after_repair_validation": {
+      "passed": 24,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "classification_metrics": [
+      {
+        "field": "category",
+        "accuracy": 0.6667,
+        "precision": 0.5938,
+        "recall": 0.6667,
+        "f1_score": 0.6155
+      },
+      {
+        "field": "severity",
+        "accuracy": 0.6667,
+        "precision": 0.6617,
+        "recall": 0.6667,
+        "f1_score": 0.6446
+      },
+      {
+        "field": "routing_team",
+        "accuracy": 0.875,
+        "precision": 0.9688,
+        "recall": 0.875,
+        "f1_score": 0.9081
+      },
+      {
+        "field": "priority",
+        "accuracy": 0.6667,
+        "precision": 0.6617,
+        "recall": 0.6667,
+        "f1_score": 0.6446
+      }
+    ],
+    "data_status": "Reconstructed evaluation summary; original raw predictions unavailable"
+  },
+  "DeepSeek": {
+    "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "dataset_size": 24,
+    "first_pass_validation": {
+      "passed": 19,
+      "failed": 5,
+      "pass_rate": 0.7917
+    },
+    "model_based_repair": {
+      "passed": 0,
+      "failed": 5
+    },
+    "deterministic_repair": {
+      "passed": 5,
+      "failed": 0
+    },
+    "after_repair_validation": {
+      "passed": 24,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "classification_metrics": [
+      {
+        "field": "category",
+        "accuracy": 0.1667,
+        "precision": 0.0806,
+        "recall": 0.1667,
+        "f1_score": 0.0979
+      },
+      {
+        "field": "severity",
+        "accuracy": 0.4167,
+        "precision": 0.5741,
+        "recall": 0.4167,
+        "f1_score": 0.41
+      },
+      {
+        "field": "routing_team",
+        "accuracy": 0.4167,
+        "precision": 0.3889,
+        "recall": 0.4167,
+        "f1_score": 0.3611
+      },
+      {
+        "field": "priority",
+        "accuracy": 0.4167,
+        "precision": 0.5741,
+        "recall": 0.4167,
+        "f1_score": 0.41
+      }
+    ],
+    "data_status": "Reconstructed evaluation summary; original raw predictions unavailable"
+  },
+  "gpt-oss-20b": {
+    "model": "openai/gpt-oss-20b",
+    "inference_provider": "Groq",
+    "dataset_size": 24,
+    "first_pass_validation": {
+      "passed": 23,
+      "failed": 1,
+      "pass_rate": 0.9583
+    },
+    "after_retry_validation": {
+      "passed": 24,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    "classification_metrics": [
+      {
+        "field": "category",
+        "accuracy": 0.75,
+        "precision": 0.8125,
+        "recall": 0.75,
+        "f1_score": 0.7528
+      },
+      {
+        "field": "severity",
+        "accuracy": 0.75,
+        "precision": 0.7683,
+        "recall": 0.75,
+        "f1_score": 0.7337
+      },
+      {
+        "field": "routing_team",
+        "accuracy": 0.875,
+        "precision": 0.925,
+        "recall": 0.875,
+        "f1_score": 0.887
+      },
+      {
+        "field": "priority",
+        "accuracy": 0.75,
+        "precision": 0.7683,
+        "recall": 0.75,
+        "f1_score": 0.7337
+      }
+    ],
+    "data_status": "Reconstructed evaluation summary; original raw predictions unavailable"
+  }
+}

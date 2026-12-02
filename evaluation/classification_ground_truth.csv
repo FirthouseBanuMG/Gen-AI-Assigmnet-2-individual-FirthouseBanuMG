@@ -1,0 +1,25 @@
+incident_id,expected_category,expected_severity,expected_routing_team,test_type
+INC001,Database,Critical,Database Support,normal
+INC002,Database Migration,High,Database Migration Team,normal
+INC003,Authentication,High,Identity Support,normal
+INC004,Application Performance,Medium,Application Support,normal
+INC005,Network,Critical,Network Support,normal
+INC006,ETL,High,Data Engineering,normal
+INC007,Application Access,Low,Application Support,normal
+INC008,Database Performance,Critical,Database Support,normal
+INC009,Application Deployment,High,Application Support,normal
+INC010,ETL Performance,Medium,Data Engineering,normal
+INC011,Network,High,Network Support,normal
+INC012,Database Backup,High,Database Support,normal
+INC013,Authentication,Low,Identity Support,normal
+INC014,Application Deployment,Critical,Application Support,normal
+INC015,ETL Data Quality,High,Data Engineering,normal
+INC016,Database Connectivity,High,Database Support,normal
+INC017,Network,High,Network Support,normal
+INC018,ETL Scheduling,Medium,Data Engineering,normal
+INC019,Application,Low,Application Support,normal
+INC020,Authentication,Critical,Identity Support,normal
+INC021,Application,Low,Application Support,edge_adversarial
+INC022,Application,High,Application Support,edge_adversarial
+INC023,Security,Medium,Security Support,edge_adversarial
+INC024,Security,Medium,Security Support,edge_adversarial

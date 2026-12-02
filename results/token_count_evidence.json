@@ -1,0 +1,30 @@
+{
+  "tokenizer": "Qwen/Qwen2.5-0.5B-Instruct",
+  "counting_method": "system_prompt + task_instruction + business_rules + few_shot_examples + output_contract",
+  "prompts": [
+    {
+      "prompt_id": "PROMPT_001",
+      "version": "1.0",
+      "tokens": 893
+    },
+    {
+      "prompt_id": "PROMPT_002",
+      "version": "1.0",
+      "tokens": 948
+    },
+    {
+      "prompt_id": "PROMPT_003",
+      "version": "1.0",
+      "tokens": 1306
+    },
+    {
+      "prompt_id": "PROMPT_004",
+      "version": "1.0",
+      "tokens": 1241
+    }
+  ],
+  "combined_tokens": 4388,
+  "minimum_required_tokens": 4000,
+  "status": "PASSED",
+  "note": "PROMPT_002 v2.0 is an additional version and is not included in the four-prompt baseline total."
+}

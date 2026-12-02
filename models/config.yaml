@@ -1,0 +1,28 @@
+models:
+  qwen:
+    model_name: "Qwen/Qwen2.5-1.5B-Instruct"
+    model_family: "Qwen"
+    provider: "Hugging Face Transformers"
+    hardware: "Google Colab Tesla T4 GPU"
+    temperature: 0
+
+  deepseek:
+    model_name: "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+    model_family: "DeepSeek"
+    provider: "Hugging Face Transformers"
+    hardware: "Google Colab Tesla T4 GPU"
+    temperature: 0
+
+  gpt_oss:
+    model_name: "openai/gpt-oss-20b"
+    model_family: "gpt-oss"
+    provider: "Groq"
+    hardware: "Hosted inference"
+    temperature: 0
+
+evaluation:
+  dataset_size: 24
+  prompt_id: "PROMPT_002"
+  primary_version: "1.0"
+  output_format: "JSON"
+  validation: "Pydantic v2"

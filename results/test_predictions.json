@@ -1,0 +1,34 @@
+[
+  {
+    "incident_id": "INC001",
+    "prediction": {
+      "category": "Database",
+      "severity": "Critical",
+      "routing_team": "Database Support"
+    }
+  },
+  {
+    "incident_id": "INC002",
+    "prediction": {
+      "category": "Database Migration",
+      "severity": "High",
+      "routing_team": "Database Migration Team"
+    }
+  },
+  {
+    "incident_id": "INC003",
+    "prediction": {
+      "category": "Authentication",
+      "severity": "High",
+      "routing_team": "Identity Support"
+    }
+  },
+  {
+    "incident_id": "INC004",
+    "prediction": {
+      "category": "Application Performance",
+      "severity": "Medium",
+      "routing_team": "Application Support"
+    }
+  }
+]

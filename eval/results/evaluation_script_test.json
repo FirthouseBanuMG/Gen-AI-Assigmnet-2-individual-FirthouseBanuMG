@@ -1,0 +1,30 @@
+{
+  "test_name": "Evaluation Script Functional Test",
+  "model": "test-model",
+  "prompt_version": "1.0",
+  "dataset_size": 4,
+  "return_code": 0,
+  "status": "PASSED",
+  "purpose": "Verify evaluation pipeline functionality using four ground-truth test records.",
+  "note": "These are functional test results, not actual model performance results.",
+  "metrics": {
+    "category": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "severity": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "routing_team": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    }
+  }
+}

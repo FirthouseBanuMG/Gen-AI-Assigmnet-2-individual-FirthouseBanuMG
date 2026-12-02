@@ -1,0 +1,46 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "inference_provider": "Groq",
+  "dataset_size": 24,
+  "first_pass_validation": {
+    "passed": 23,
+    "failed": 1,
+    "pass_rate": 0.9583
+  },
+  "after_retry_validation": {
+    "passed": 24,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "classification_metrics": [
+    {
+      "field": "category",
+      "accuracy": 0.75,
+      "precision": 0.8125,
+      "recall": 0.75,
+      "f1_score": 0.7528
+    },
+    {
+      "field": "severity",
+      "accuracy": 0.75,
+      "precision": 0.7683,
+      "recall": 0.75,
+      "f1_score": 0.7337
+    },
+    {
+      "field": "routing_team",
+      "accuracy": 0.875,
+      "precision": 0.925,
+      "recall": 0.875,
+      "f1_score": 0.887
+    },
+    {
+      "field": "priority",
+      "accuracy": 0.75,
+      "precision": 0.7683,
+      "recall": 0.75,
+      "f1_score": 0.7337
+    }
+  ],
+  "data_status": "Reconstructed evaluation summary; original raw predictions unavailable"
+}

@@ -1,0 +1,4 @@
+Model,First Pass Validation (%),Final Validation (%),Average Accuracy (%),Average Weighted F1 (%)
+Qwen,87.5,100.0,71.88,70.32
+DeepSeek,79.17,100.0,35.42,31.97
+gpt-oss-20b,95.83,100.0,78.12,77.68

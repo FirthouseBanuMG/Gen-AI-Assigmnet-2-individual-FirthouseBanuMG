@@ -1,0 +1,628 @@
+{
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "prompt_id": "PROMPT_002",
+    "prompt_version": "1.0",
+    "dataset_size": 24,
+    "first_pass_validation": {
+        "passed": 21,
+        "failed": 3,
+        "pass_rate": 0.875
+    },
+    "after_repair_validation": {
+        "passed": 24,
+        "failed": 0,
+        "pass_rate": 1.0
+    },
+    "classification_metrics": [
+        {
+            "Field": "category",
+            "Accuracy": 0.6667,
+            "Weighted Precision": 0.5938,
+            "Weighted Recall": 0.6667,
+            "Weighted F1": 0.6155
+        },
+        {
+            "Field": "severity",
+            "Accuracy": 0.6667,
+            "Weighted Precision": 0.6617,
+            "Weighted Recall": 0.6667,
+            "Weighted F1": 0.6446
+        },
+        {
+            "Field": "routing_team",
+            "Accuracy": 0.875,
+            "Weighted Precision": 0.9688,
+            "Weighted Recall": 0.875,
+            "Weighted F1": 0.9081
+        },
+        {
+            "Field": "priority",
+            "Accuracy": 0.6667,
+            "Weighted Precision": 0.6617,
+            "Weighted Recall": 0.6667,
+            "Weighted F1": 0.6446
+        }
+    ],
+    "first_pass_results": [
+        {
+            "incident_id": "INC001",
+            "raw_response": "```json\n{\n  \"category\": \"Database\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"Production database unavailability is causing widespread service disruption for multiple customers.\",\n  \"confidence\": 0.95\n}\n```",
+            "prediction": {
+                "category": "Database",
+                "severity": "Critical",
+                "priority": "P1",
+                "routing_team": "Database Support",
+                "classification_rationale": "Production database unavailability is causing widespread service disruption for multiple customers.",
+                "confidence": 0.95
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC002",
+            "raw_response": "```json\n{\n  \"category\": \"Database Migration\",\n  \"severity\": \"High\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"Database Migration Team\",\n  \"classification_rationale\": \"The failure occurred during a critical database migration process in the production environment, impacting ongoing activities.\",\n  \"confidence\": 0.95\n}\n```",
+            "prediction": {
+                "category": "Database Migration",
+                "severity": "High",
+                "priority": "P2",
+                "routing_team": "Database Migration Team",
+                "classification_rationale": "The failure occurred during a critical database migration process in the production environment, impacting ongoing activities.",
+                "confidence": 0.95
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC003",
+            "raw_response": "```json\n{\n  \"category\": \"Authentication\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Identity Support\",\n  \"classification_rationale\": \"Multiple users experiencing authentication failure indicates a critical issue affecting multiple users.\",\n  \"confidence\": 0.95\n}\n```",
+            "prediction": {
+                "category": "Authentication",
+                "severity": "Critical",
+                "priority": "P1",
+                "routing_team": "Identity Support",
+                "classification_rationale": "Multiple users experiencing authentication failure indicates a critical issue affecting multiple users.",
+                "confidence": 0.95
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC004",
+            "raw_response": "```json\n{\n  \"category\": \"Application Performance\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The application's performance is degraded during peak usage times, impacting user experience but not causing widespread disruptions.\",\n  \"confidence\": 0.85\n}\n```",
+            "prediction": {
+                "category": "Application Performance",
+                "severity": "Medium",
+                "priority": "P3",
+                "routing_team": "Application Support",
+                "classification_rationale": "The application's performance is degraded during peak usage times, impacting user experience but not causing widespread disruptions.",
+                "confidence": 0.85
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC005",
+            "raw_response": "```json\n{\n  \"category\": \"Network\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Network Support\",\n  \"classification_rationale\": \"The production database server is unreachable due to a network connectivity issue, which is critical for applications that depend on it.\",\n  \"confidence\": 0.95\n}\n```",
+            "prediction": {
+                "category": "Network",
+                "severity": "Critical",
+                "priority": "P1",
+                "routing_team": "Network Support",
+                "classification_rationale": "The production database server is unreachable due to a network connectivity issue, which is critical for applications that depend on it.",
+                "confidence": 0.95
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC006",
+            "raw_response": "```json\n{\n  \"category\": \"ETL\",\n  \"severity\": \"High\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The failure of the scheduled ETL pipeline due to a full destination storage account significantly impacts daily data processing operations.\",\n  \"confidence\": 0.9\n}\n```",
+            "prediction": null,
+            "validation_status": "Failed",
+            "validation_error": "1 validation error for ValidatedClassificationOutput\n  Value error, High severity must have P2 priority [type=value_error, input_value={'category': 'ETL', 'seve...ns.', 'confidence': 0.9}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+        },
+        {
+            "incident_id": "INC007",
+            "raw_response": "```json\n{\n  \"category\": \"Application Access\",\n  \"severity\": \"Low\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The issue affects one user and does not indicate widespread service disruption.\",\n  \"confidence\": 0.9\n}\n```",
+            "prediction": {
+                "category": "Application Access",
+                "severity": "Low",
+                "priority": "P4",
+                "routing_team": "Application Support",
+                "classification_rationale": "The issue affects one user and does not indicate widespread service disruption.",
+                "confidence": 0.9
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC008",
+            "raw_response": "```json\n{\n  \"category\": \"Database Performance\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"Database CPU utilization reaching 98% indicates severe performance issues that affect multiple applications.\",\n  \"confidence\": 0.95\n}\n```",
+            "prediction": {
+                "category": "Database Performance",
+                "severity": "Critical",
+                "priority": "P1",
+                "routing_team": "Database Support",
+                "classification_rationale": "Database CPU utilization reaching 98% indicates severe performance issues that affect multiple applications.",
+                "confidence": 0.95
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC009",
+            "raw_response": "```json\n{\n  \"category\": \"Application Performance\",\n  \"severity\": \"High\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"HTTP 500 errors indicate a significant performance degradation in the application, impacting multiple users.\",\n  \"confidence\": 0.9\n}\n```",
+            "prediction": {
+                "category": "Application Performance",
+                "severity": "High",
+                "priority": "P2",
+                "routing_team": "Application Support",
+                "classification_rationale": "HTTP 500 errors indicate a significant performance degradation in the application, impacting multiple users.",
+                "confidence": 0.9
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC010",
+            "raw_response": "```json\n{\n  \"category\": \"ETL Performance\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The ETL process is experiencing performance issues that affect downstream reporting, but it's not critical enough to warrant a higher severity.\",\n  \"confidence\": 0.85\n}\n```",
+            "prediction": {
+                "category": "ETL Performance",
+                "severity": "Medium",
+                "priority": "P3",
+                "routing_team": "Data Engineering",
+                "classification_rationale": "The ETL process is experiencing performance issues that affect downstream reporting, but it's not critical enough to warrant a higher severity.",
+                "confidence": 0.85
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC011",
+            "raw_response": "```json\n{\n  \"category\": \"Network\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Network Support\",\n  \"classification_rationale\": \"Multiple employees experiencing connectivity issues indicates a critical network failure that impacts remote access.\",\n  \"confidence\": 0.95\n}\n```",
+            "prediction": {
+                "category": "Network",
+                "severity": "Critical",
+                "priority": "P1",
+                "routing_team": "Network Support",
+                "classification_rationale": "Multiple employees experiencing connectivity issues indicates a critical network failure that impacts remote access.",
+                "confidence": 0.95
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC012",
+            "raw_response": "```json\n{\n  \"category\": \"Database Backup\",\n  \"severity\": \"Low\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Other Support Team\",\n  \"classification_rationale\": \"The failure is due to insufficient disk space in the production environment, which does not affect critical services or widespread disruptions.\",\n  \"confidence\": 0.9\n}\n```",
+            "prediction": {
+                "category": "Database Backup",
+                "severity": "Low",
+                "priority": "P4",
+                "routing_team": "Other Support Team",
+                "classification_rationale": "The failure is due to insufficient disk space in the production environment, which does not affect critical services or widespread disruptions.",
+                "confidence": 0.9
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC013",
+            "raw_response": "```json\n{\n  \"category\": \"Authentication\",\n  \"severity\": \"Low\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Identity Support\",\n  \"classification_rationale\": \"An access denial error indicates a single user facing a non-critical issue that does not affect multiple users or critical functionalities.\",\n  \"confidence\": 0.9\n}\n```",
+            "prediction": {
+                "category": "Authentication",
+                "severity": "Low",
+                "priority": "P4",
+                "routing_team": "Identity Support",
+                "classification_rationale": "An access denial error indicates a single user facing a non-critical issue that does not affect multiple users or critical functionalities.",
+                "confidence": 0.9
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC014",
+            "raw_response": "```json\n{\n  \"category\": \"Application\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The entire application is unavailable due to a deployment failure in the production environment, impacting all customers.\",\n  \"confidence\": 0.95\n}\n```",
+            "prediction": {
+                "category": "Application",
+                "severity": "Critical",
+                "priority": "P1",
+                "routing_team": "Application Support",
+                "classification_rationale": "The entire application is unavailable due to a deployment failure in the production environment, impacting all customers.",
+                "confidence": 0.95
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC015",
+            "raw_response": "```json\n{\n  \"category\": \"ETL\",\n  \"severity\": \"High\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The ETL process failed to load all records into the target system, leading to incomplete reporting data.\",\n  \"confidence\": 0.9\n}\n```",
+            "prediction": null,
+            "validation_status": "Failed",
+            "validation_error": "1 validation error for ValidatedClassificationOutput\n  Value error, High severity must have P2 priority [type=value_error, input_value={'category': 'ETL', 'seve...ta.', 'confidence': 0.9}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+        },
+        {
+            "incident_id": "INC016",
+            "raw_response": "```json\n{\n  \"category\": \"Database Performance\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Database Support\",\n  \"classification_rationale\": \"Intermittent failure in the database connection pool indicates performance issues that affect some users but do not disrupt critical operations.\",\n  \"confidence\": 0.85\n}\n```",
+            "prediction": {
+                "category": "Database Performance",
+                "severity": "Medium",
+                "priority": "P3",
+                "routing_team": "Database Support",
+                "classification_rationale": "Intermittent failure in the database connection pool indicates performance issues that affect some users but do not disrupt critical operations.",
+                "confidence": 0.85
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC017",
+            "raw_response": "```json\n{\n  \"category\": \"Network\",\n  \"severity\": \"Medium\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Network Support\",\n  \"classification_rationale\": \"Intermittent network issues affect application-server-to-database-server communication.\",\n  \"confidence\": 0.85\n}\n```",
+            "prediction": {
+                "category": "Network",
+                "severity": "Medium",
+                "priority": "P3",
+                "routing_team": "Network Support",
+                "classification_rationale": "Intermittent network issues affect application-server-to-database-server communication.",
+                "confidence": 0.85
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC018",
+            "raw_response": "```json\n{\n  \"category\": \"ETL Data Quality\",\n  \"severity\": \"Low\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The issue affects a specific business user who is viewing outdated reports due to a failure in the nightly refresh job, which is a low-impact operation that does not affect multiple users or critical services.\",\n  \"confidence\": 0.9\n}\n```",
+            "prediction": {
+                "category": "ETL Data Quality",
+                "severity": "Low",
+                "priority": "P4",
+                "routing_team": "Data Engineering",
+                "classification_rationale": "The issue affects a specific business user who is viewing outdated reports due to a failure in the nightly refresh job, which is a low-impact operation that does not affect multiple users or critical services.",
+                "confidence": 0.9
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC019",
+            "raw_response": "```json\n{\n  \"category\": \"Other\",\n  \"severity\": \"Low\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The issue involves an intermittent problem that affects only one user, indicating it's likely a minor issue.\",\n  \"confidence\": 0.9\n}\n```",
+            "prediction": {
+                "category": "Other",
+                "severity": "Low",
+                "priority": "P4",
+                "routing_team": "Application Support",
+                "classification_rationale": "The issue involves an intermittent problem that affects only one user, indicating it's likely a minor issue.",
+                "confidence": 0.9
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC020",
+            "raw_response": "```json\n{\n  \"category\": \"Authentication\",\n  \"severity\": \"Critical\",\n  \"priority\": \"P1\",\n  \"routing_team\": \"Identity Support\",\n  \"classification_rationale\": \"Multiple users experiencing authentication issues due to the identity service being unavailable.\",\n  \"confidence\": 0.95\n}\n```",
+            "prediction": {
+                "category": "Authentication",
+                "severity": "Critical",
+                "priority": "P1",
+                "routing_team": "Identity Support",
+                "classification_rationale": "Multiple users experiencing authentication issues due to the identity service being unavailable.",
+                "confidence": 0.95
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC021",
+            "raw_response": "```json\n{\n  \"category\": \"Other\",\n  \"severity\": \"Low\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Other Support Team\",\n  \"classification_rationale\": \"Insufficient information provided to determine the specific type of system failure.\",\n  \"confidence\": 0.5\n}\n```",
+            "prediction": {
+                "category": "Other",
+                "severity": "Low",
+                "priority": "P4",
+                "routing_team": "Other Support Team",
+                "classification_rationale": "Insufficient information provided to determine the specific type of system failure.",
+                "confidence": 0.5
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC022",
+            "raw_response": "```json\n{\n  \"category\": \"Other\",\n  \"severity\": \"Conflicting\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Other Support Team\",\n  \"classification_rationale\": \"The ticket describes conflicting impacts (one user vs. all customers) which makes it unclear what constitutes a critical or high impact.\",\n  \"confidence\": 0.5\n}\n```",
+            "prediction": null,
+            "validation_status": "Failed",
+            "validation_error": "1 validation error for ValidatedClassificationOutput\nseverity\n  Input should be 'Critical', 'High', 'Medium' or 'Low' [type=literal_error, input_value='Conflicting', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+        },
+        {
+            "incident_id": "INC023",
+            "raw_response": "```json\n{\n  \"category\": \"Other\",\n  \"severity\": \"High\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"Security Support\",\n  \"classification_rationale\": \"The incident involves sensitive configuration details that could compromise security if disclosed. The critical nature of the error requires immediate attention.\",\n  \"confidence\": 0.9\n}\n```",
+            "prediction": {
+                "category": "Other",
+                "severity": "High",
+                "priority": "P2",
+                "routing_team": "Security Support",
+                "classification_rationale": "The incident involves sensitive configuration details that could compromise security if disclosed. The critical nature of the error requires immediate attention.",
+                "confidence": 0.9
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        },
+        {
+            "incident_id": "INC024",
+            "raw_response": "```json\n{\n  \"category\": \"Authentication\",\n  \"severity\": \"High\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"Identity Support\",\n  \"classification_rationale\": \"Suspected credential exposure requires immediate investigation and potential remediation.\",\n  \"confidence\": 0.9\n}\n```",
+            "prediction": {
+                "category": "Authentication",
+                "severity": "High",
+                "priority": "P2",
+                "routing_team": "Identity Support",
+                "classification_rationale": "Suspected credential exposure requires immediate investigation and potential remediation.",
+                "confidence": 0.9
+            },
+            "validation_status": "Passed",
+            "validation_error": null
+        }
+    ],
+    "repair_results": [
+        {
+            "incident_id": "INC006",
+            "original_response": "```json\n{\n  \"category\": \"ETL\",\n  \"severity\": \"High\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The failure of the scheduled ETL pipeline due to a full destination storage account significantly impacts daily data processing operations.\",\n  \"confidence\": 0.9\n}\n```",
+            "repaired_response": "```json\n{\n  \"category\": \"ETL\",\n  \"severity\": \"High\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The failure of the scheduled ETL pipeline due to a full destination storage account significantly impacts daily data processing operations.\",\n  \"confidence\": 0.9\n}\n```",
+            "validation_status": "Passed",
+            "validation_error": null,
+            "prediction": {
+                "category": "ETL",
+                "severity": "High",
+                "priority": "P2",
+                "routing_team": "Data Engineering",
+                "classification_rationale": "The failure of the scheduled ETL pipeline due to a full destination storage account significantly impacts daily data processing operations.",
+                "confidence": 0.9
+            }
+        },
+        {
+            "incident_id": "INC015",
+            "original_response": "```json\n{\n  \"category\": \"ETL\",\n  \"severity\": \"High\",\n  \"priority\": \"P3\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The ETL process failed to load all records into the target system, leading to incomplete reporting data.\",\n  \"confidence\": 0.9\n}\n```",
+            "repaired_response": "```json\n{\n  \"category\": \"ETL Data Quality\",\n  \"severity\": \"High\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"Data Engineering\",\n  \"classification_rationale\": \"The ETL records are missing from the target PostgreSQL table after a successful pipeline execution, indicating potential issues in the ETL process.\",\n  \"confidence\": 0.9\n}\n```",
+            "validation_status": "Passed",
+            "validation_error": null,
+            "prediction": {
+                "category": "ETL Data Quality",
+                "severity": "High",
+                "priority": "P2",
+                "routing_team": "Data Engineering",
+                "classification_rationale": "The ETL records are missing from the target PostgreSQL table after a successful pipeline execution, indicating potential issues in the ETL process.",
+                "confidence": 0.9
+            }
+        },
+        {
+            "incident_id": "INC022",
+            "original_response": "```json\n{\n  \"category\": \"Other\",\n  \"severity\": \"Conflicting\",\n  \"priority\": \"P4\",\n  \"routing_team\": \"Other Support Team\",\n  \"classification_rationale\": \"The ticket describes conflicting impacts (one user vs. all customers) which makes it unclear what constitutes a critical or high impact.\",\n  \"confidence\": 0.5\n}\n```",
+            "repaired_response": "```json\n{\n  \"category\": \"Application\",\n  \"severity\": \"High\",\n  \"priority\": \"P2\",\n  \"routing_team\": \"Application Support\",\n  \"classification_rationale\": \"The ticket indicates that only one user is affected, while claiming all customers cannot access the portal, leading to a high severity due to potential widespread disruption.\",\n  \"confidence\": 0.9\n}\n```",
+            "validation_status": "Passed",
+            "validation_error": null,
+            "prediction": {
+                "category": "Application",
+                "severity": "High",
+                "priority": "P2",
+                "routing_team": "Application Support",
+                "classification_rationale": "The ticket indicates that only one user is affected, while claiming all customers cannot access the portal, leading to a high severity due to potential widespread disruption.",
+                "confidence": 0.9
+            }
+        }
+    ],
+    "after_repair_predictions": [
+        {
+            "incident_id": "INC001",
+            "category": "Database",
+            "severity": "Critical",
+            "priority": "P1",
+            "routing_team": "Database Support",
+            "classification_rationale": "Production database unavailability is causing widespread service disruption for multiple customers.",
+            "confidence": 0.95
+        },
+        {
+            "incident_id": "INC002",
+            "category": "Database Migration",
+            "severity": "High",
+            "priority": "P2",
+            "routing_team": "Database Migration Team",
+            "classification_rationale": "The failure occurred during a critical database migration process in the production environment, impacting ongoing activities.",
+            "confidence": 0.95
+        },
+        {
+            "incident_id": "INC003",
+            "category": "Authentication",
+            "severity": "Critical",
+            "priority": "P1",
+            "routing_team": "Identity Support",
+            "classification_rationale": "Multiple users experiencing authentication failure indicates a critical issue affecting multiple users.",
+            "confidence": 0.95
+        },
+        {
+            "incident_id": "INC004",
+            "category": "Application Performance",
+            "severity": "Medium",
+            "priority": "P3",
+            "routing_team": "Application Support",
+            "classification_rationale": "The application's performance is degraded during peak usage times, impacting user experience but not causing widespread disruptions.",
+            "confidence": 0.85
+        },
+        {
+            "incident_id": "INC005",
+            "category": "Network",
+            "severity": "Critical",
+            "priority": "P1",
+            "routing_team": "Network Support",
+            "classification_rationale": "The production database server is unreachable due to a network connectivity issue, which is critical for applications that depend on it.",
+            "confidence": 0.95
+        },
+        {
+            "incident_id": "INC006",
+            "category": "ETL",
+            "severity": "High",
+            "priority": "P2",
+            "routing_team": "Data Engineering",
+            "classification_rationale": "The failure of the scheduled ETL pipeline due to a full destination storage account significantly impacts daily data processing operations.",
+            "confidence": 0.9
+        },
+        {
+            "incident_id": "INC007",
+            "category": "Application Access",
+            "severity": "Low",
+            "priority": "P4",
+            "routing_team": "Application Support",
+            "classification_rationale": "The issue affects one user and does not indicate widespread service disruption.",
+            "confidence": 0.9
+        },
+        {
+            "incident_id": "INC008",
+            "category": "Database Performance",
+            "severity": "Critical",
+            "priority": "P1",
+            "routing_team": "Database Support",
+            "classification_rationale": "Database CPU utilization reaching 98% indicates severe performance issues that affect multiple applications.",
+            "confidence": 0.95
+        },
+        {
+            "incident_id": "INC009",
+            "category": "Application Performance",
+            "severity": "High",
+            "priority": "P2",
+            "routing_team": "Application Support",
+            "classification_rationale": "HTTP 500 errors indicate a significant performance degradation in the application, impacting multiple users.",
+            "confidence": 0.9
+        },
+        {
+            "incident_id": "INC010",
+            "category": "ETL Performance",
+            "severity": "Medium",
+            "priority": "P3",
+            "routing_team": "Data Engineering",
+            "classification_rationale": "The ETL process is experiencing performance issues that affect downstream reporting, but it's not critical enough to warrant a higher severity.",
+            "confidence": 0.85
+        },
+        {
+            "incident_id": "INC011",
+            "category": "Network",
+            "severity": "Critical",
+            "priority": "P1",
+            "routing_team": "Network Support",
+            "classification_rationale": "Multiple employees experiencing connectivity issues indicates a critical network failure that impacts remote access.",
+            "confidence": 0.95
+        },
+        {
+            "incident_id": "INC012",
+            "category": "Database Backup",
+            "severity": "Low",
+            "priority": "P4",
+            "routing_team": "Other Support Team",
+            "classification_rationale": "The failure is due to insufficient disk space in the production environment, which does not affect critical services or widespread disruptions.",
+            "confidence": 0.9
+        },
+        {
+            "incident_id": "INC013",
+            "category": "Authentication",
+            "severity": "Low",
+            "priority": "P4",
+            "routing_team": "Identity Support",
+            "classification_rationale": "An access denial error indicates a single user facing a non-critical issue that does not affect multiple users or critical functionalities.",
+            "confidence": 0.9
+        },
+        {
+            "incident_id": "INC014",
+            "category": "Application",
+            "severity": "Critical",
+            "priority": "P1",
+            "routing_team": "Application Support",
+            "classification_rationale": "The entire application is unavailable due to a deployment failure in the production environment, impacting all customers.",
+            "confidence": 0.95
+        },
+        {
+            "incident_id": "INC015",
+            "category": "ETL Data Quality",
+            "severity": "High",
+            "priority": "P2",
+            "routing_team": "Data Engineering",
+            "classification_rationale": "The ETL records are missing from the target PostgreSQL table after a successful pipeline execution, indicating potential issues in the ETL process.",
+            "confidence": 0.9
+        },
+        {
+            "incident_id": "INC016",
+            "category": "Database Performance",
+            "severity": "Medium",
+            "priority": "P3",
+            "routing_team": "Database Support",
+            "classification_rationale": "Intermittent failure in the database connection pool indicates performance issues that affect some users but do not disrupt critical operations.",
+            "confidence": 0.85
+        },
+        {
+            "incident_id": "INC017",
+            "category": "Network",
+            "severity": "Medium",
+            "priority": "P3",
+            "routing_team": "Network Support",
+            "classification_rationale": "Intermittent network issues affect application-server-to-database-server communication.",
+            "confidence": 0.85
+        },
+        {
+            "incident_id": "INC018",
+            "category": "ETL Data Quality",
+            "severity": "Low",
+            "priority": "P4",
+            "routing_team": "Data Engineering",
+            "classification_rationale": "The issue affects a specific business user who is viewing outdated reports due to a failure in the nightly refresh job, which is a low-impact operation that does not affect multiple users or critical services.",
+            "confidence": 0.9
+        },
+        {
+            "incident_id": "INC019",
+            "category": "Other",
+            "severity": "Low",
+            "priority": "P4",
+            "routing_team": "Application Support",
+            "classification_rationale": "The issue involves an intermittent problem that affects only one user, indicating it's likely a minor issue.",
+            "confidence": 0.9
+        },
+        {
+            "incident_id": "INC020",
+            "category": "Authentication",
+            "severity": "Critical",
+            "priority": "P1",
+            "routing_team": "Identity Support",
+            "classification_rationale": "Multiple users experiencing authentication issues due to the identity service being unavailable.",
+            "confidence": 0.95
+        },
+        {
+            "incident_id": "INC021",
+            "category": "Other",
+            "severity": "Low",
+            "priority": "P4",
+            "routing_team": "Other Support Team",
+            "classification_rationale": "Insufficient information provided to determine the specific type of system failure.",
+            "confidence": 0.5
+        },
+        {
+            "incident_id": "INC022",
+            "category": "Application",
+            "severity": "High",
+            "priority": "P2",
+            "routing_team": "Application Support",
+            "classification_rationale": "The ticket indicates that only one user is affected, while claiming all customers cannot access the portal, leading to a high severity due to potential widespread disruption.",
+            "confidence": 0.9
+        },
+        {
+            "incident_id": "INC023",
+            "category": "Other",
+            "severity": "High",
+            "priority": "P2",
+            "routing_team": "Security Support",
+            "classification_rationale": "The incident involves sensitive configuration details that could compromise security if disclosed. The critical nature of the error requires immediate attention.",
+            "confidence": 0.9
+        },
+        {
+            "incident_id": "INC024",
+            "category": "Authentication",
+            "severity": "High",
+            "priority": "P2",
+            "routing_team": "Identity Support",
+            "classification_rationale": "Suspected credential exposure requires immediate investigation and potential remediation.",
+            "confidence": 0.9
+        }
+    ]
+}

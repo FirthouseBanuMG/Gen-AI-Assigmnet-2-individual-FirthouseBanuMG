@@ -1,0 +1,45 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dataset_size": 24,
+  "first_pass_validation": {
+    "passed": 21,
+    "failed": 3,
+    "pass_rate": 0.875
+  },
+  "after_repair_validation": {
+    "passed": 24,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "classification_metrics": [
+    {
+      "field": "category",
+      "accuracy": 0.6667,
+      "precision": 0.5938,
+      "recall": 0.6667,
+      "f1_score": 0.6155
+    },
+    {
+      "field": "severity",
+      "accuracy": 0.6667,
+      "precision": 0.6617,
+      "recall": 0.6667,
+      "f1_score": 0.6446
+    },
+    {
+      "field": "routing_team",
+      "accuracy": 0.875,
+      "precision": 0.9688,
+      "recall": 0.875,
+      "f1_score": 0.9081
+    },
+    {
+      "field": "priority",
+      "accuracy": 0.6667,
+      "precision": 0.6617,
+      "recall": 0.6667,
+      "f1_score": 0.6446
+    }
+  ],
+  "data_status": "Reconstructed evaluation summary; original raw predictions unavailable"
+}

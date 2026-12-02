@@ -1,0 +1,28 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*api_key*
+*secret*
+*credentials*
+
+# Python temporary files
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Jupyter and Colab checkpoints
+.ipynb_checkpoints/
+
+# Model caches and large checkpoints
+.cache/
+huggingface/
+*.safetensors
+*.bin
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
