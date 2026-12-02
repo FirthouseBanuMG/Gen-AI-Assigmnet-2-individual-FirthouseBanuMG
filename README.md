@@ -195,4 +195,5 @@ IT_Incident_Analysis_RCA/
 ├── .gitignore
 ├── README.md
 └── report.pdf
+├── IT_Incident_Analysis_RCA.ipynb
 ```
