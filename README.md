@@ -72,16 +72,25 @@ routing-team classification.
 See eval/results/three_model_comparison.csv for the consolidated
 comparison.
 
-IMPORTANT: The original per-incident prediction files were unavailable
-after Colab runtime resets. The saved model summaries are reconstructed
-from previously recorded evaluation results and are explicitly labelled
-as such. They are not original raw prediction logs.
+IMPORTANT: Original per-incident evaluation records are retained in the results directory for all three evaluated models. These files contain model responses, first-pass validation results, repair/retry outcomes and evaluation metrics. The consolidated comparison is available in three_model_comparison.csv. Repair and retry strategies differed between models and should be considered when interpreting the results.
 
 The evaluation script and metrics module are available under eval/.
 The evaluation script was functionally tested using four ground-truth
 test records. This functional test is not a model-performance result.
 
-## 7. Model Migration Recommendation
+## 7. Token counts
+
+| Prompt | Token count |
+|---|---:|
+| PROMPT_001 v1.0 | 893 |
+| PROMPT_002 v1.0 | 948 |
+| PROMPT_003 v1.0 | 1,306 |
+| PROMPT_004 v1.0 | 1,241 |
+| **Total** | **4,388** |
+
+The counts were measured using the Qwen2.5-0.5B-Instruct tokenizer.
+
+## 8. Model Migration Recommendation
 
 Based on the recorded comparison, gpt-oss-20b is the recommended
 candidate for the simulated incident-classification use case.
@@ -95,7 +104,7 @@ before selection.
 This recommendation is limited to the synthetic Golden Set and
 does not establish production readiness.
 
-## 8. Reproducibility
+## 9. Reproducibility
 
 The evaluation script can calculate metrics from a JSON prediction file:
 
@@ -108,16 +117,18 @@ Install the required Python packages:
 Model inference requires the corresponding model libraries or hosted
 provider access and appropriate configuration.
 
-## 9. Limitations
-
+## 10. Limitations
+Model comparison is based on PROMPT_002, the incident classifier, rather than all four prompts.
 - The Golden Set contains only 24 synthetic records.
-- Original raw model prediction logs are unavailable.
-- Model summaries are reconstructed and clearly identified.
 - Repair and retry procedures differed between models.
 - Production validation with appropriately anonymised real-world
   incident tickets is required.
+- Latency and token usage were not included in the reported comparison.
+- Hosted inference cost was not measured.
+- Model hardware and quantisation details should be reported where available.
+- Schema validity after repair does not necessarily mean the model's classification was correct.
 
-## 10. AI Assistant Declaration
+## 11. AI Assistant Declaration
 
 AI assistance was used to support coding, debugging, documentation
 and explanation during project development.
@@ -126,17 +137,62 @@ The project scenario, business rules, prompt design, Golden Set
 curation, interpretation of evaluation results and final academic
 submission should be reviewed and owned by the student.
 
-## 11. Project Structure
+## 12. ## 11. Project Structure
 
-    IT_Incident_Analysis_RCA/
-    ├── README.md
-    ├── prompts/
-    ├── registry/
-    ├── schemas/
-    ├── data/
-    ├── models/
-    ├── results/
-    └── eval/
-        ├── evaluate.py
-        ├── metrics.py
-        └── results/
+```text
+IT_Incident_Analysis_RCA/
+│
+├── data/
+│   ├── DATA_STATEMENT.md
+│   └── golden_set.json
+│
+├── eval/
+│   ├── results/
+│   │   ├── deepseek_reconstructed_summary.json
+│   │   ├── evaluation_script_test.json
+│   │   ├── gptoss20b_reconstructed_summary.json
+│   │   ├── qwen_reconstructed_summary.json
+│   │   ├── three_model_comparison.csv
+│   │   ├── three_model_comparison.json
+│   │   └── token_count_evidence.json
+│   │
+│   ├── evaluate.py
+│   └── metrics.py
+│
+├── evaluation/
+│   └── classification_ground_truth.csv
+│
+├── models/
+│   └── config.yaml
+│
+├── prompts/
+│   ├── PROMPT_001_v1.json
+│   ├── PROMPT_002_v1.json
+│   ├── PROMPT_002_v2.json
+│   ├── PROMPT_003_v1.json
+│   └── PROMPT_004_v1.json
+│
+├── registry/
+│   ├── prompt_registry.json
+│   └── registry.py
+│
+├── results/
+│   ├── deepseek_formal_evaluation.json
+│   ├── deepseek_reconstructed_summary.json
+│   ├── gptoss20b_formal_evaluation.json
+│   ├── gptoss20b_reconstructed_summary.json
+│   ├── qwen_formal_evaluation.json
+│   ├── qwen_inc001_evaluation.json
+│   ├── qwen_reconstructed_summary.json
+│   ├── test_predictions.json
+│   ├── three_model_comparison.csv
+│   ├── three_model_comparison.json
+│   └── token_count_evidence.json
+│
+├── schemas/
+│   └── pydantic_schemas.py
+│
+├── .gitignore
+├── README.md
+└── report.pdf
+```
